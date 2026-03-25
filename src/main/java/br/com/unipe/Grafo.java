@@ -1,6 +1,7 @@
 package br.com.unipe;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -20,9 +21,21 @@ public class Grafo {
     }
 
     public void adicionaVertices(String... nomes) {
-        for (String nome : nomes) { //for-each
+        for (String nome : nomes) {
             vertices.add(new Vertice(nome));
         }
+    }
+
+    public int ordem() {
+        return vertices.size();
+    }
+
+    public int tamanho() {
+        return arestas.size();
+    }
+
+    public List<Aresta> getArestas() {
+        return Collections.unmodifiableList(arestas);
     }
 
     public void addAresta(String nomeVertice1, String nomeVertice2) {
@@ -43,11 +56,11 @@ public class Grafo {
     }
 
     private void infereSeGrafoEDirecionado(Vertice v1, Vertice v2) {
-        if (!eDirigido) { //eDirigido == false
+        if (!eDirigido) {
             if (eSelfLoop(v1, v2)) {
                 eDirigido = true;
             } else {
-                for (Aresta aresta : arestas) { //for-each
+                for (Aresta aresta : arestas) {
                     if (eViaMaoDupla(v1, v2, aresta)) {
                         eDirigido = true;
                         break;
@@ -87,8 +100,10 @@ public class Grafo {
         return """
                 Grafo{
                    direcionado = %s,
+                   ordem = %d,
+                   tamanho = %d,
                    vertices = %s,
                    arestas = %s
-                }""".formatted(eDirigido ? "sim" : "não", vertices, arestas);
+                }""".formatted(eDirigido ? "sim" : "não", ordem(), tamanho(), vertices, arestas);
     }
 }
